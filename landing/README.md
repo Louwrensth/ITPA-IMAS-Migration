@@ -1,0 +1,30 @@
+# ITPEA landing page
+
+The landing page is written in Markdown in `content/`. Zensical builds it into
+static files that can be served by any web server. The migration documentation
+in `docs/` remains separate.
+
+From the repository root, install the documentation dependency in a Python
+environment:
+
+```sh
+python -m pip install -r landing/requirements.txt
+```
+
+Preview locally with Zensical's development server:
+
+```sh
+zensical serve --config-file landing/mkdocs.yml
+```
+
+Open http://127.0.0.1:8000/. The preview reloads when the source changes.
+
+To build static files without running a server:
+
+```sh
+zensical build --clean --strict --config-file landing/mkdocs.yml
+```
+
+The output is written to `landing/dist/itpea-landing/`. Deploy its contents using the
+web server of your choice. Links to the dashboard and API point to the public
+ITPEA service, including when previewing locally.
